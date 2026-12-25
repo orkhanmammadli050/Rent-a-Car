@@ -33,8 +33,8 @@ Avtomobil icarəsi platforması üçün REST API. Spring Boot 4 və Spring Secur
 
 1. Repo-nu klonlayın:
    ```bash
-   git clone https://github.com/<istifadəçi-adınız>/<repo-adı>.git
-   cd <repo-adı>
+   git clone https://github.com/orkhanmammadli050/Rent-a-Car.git
+   cd Rent-a-Car
    ```
 
 2. PostgreSQL-də verilənlər bazası yaradın:
@@ -55,12 +55,26 @@ Avtomobil icarəsi platforması üçün REST API. Spring Boot 4 və Spring Secur
    export JWT_SECRET=en-azi-32-simvoldan-ibaret-gizli-acar-sozunuz
    ```
 
-4. Layihəni işə salın:
+   Windows (PowerShell):
+   ```powershell
+   $env:DB_PASSWORD="sizin_sifreniz"
+   $env:JWT_SECRET="en-azi-32-simvoldan-ibaret-gizli-acar-sozunuz"
+   ```
+
+4. Layihəni işə salın (Windows-da `.\mvnw.cmd spring-boot:run`):
    ```bash
    ./mvnw spring-boot:run
    ```
 
    Tətbiq `http://localhost:8080` ünvanında işə düşəcək.
+
+## 👤 Admin hesabı
+
+Yeni istifadəçilər `USER` rolu alır. Admin etmək üçün qeydiyyatdan sonra bazada işlədin:
+
+```sql
+UPDATE users SET role = 'ADMIN' WHERE username = 'istifadeci_adi';
+```
 
 ## 📖 API Sənədləşməsi
 
@@ -106,5 +120,4 @@ src/main/java/com/rentacar/
 | Avtomobil əlavə/silmək | ❌ | ✅ |
 | Dashboard statistikası | ❌ | ✅ |
 | Müştəri idarəetməsi | öz profili | hamısı |
-
 
