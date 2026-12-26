@@ -23,7 +23,37 @@ Avtomobil icarəsi platforması üçün REST API. Spring Boot 4 və Spring Secur
 - H2 (in-memory, repository testləri üçün)
 - springdoc-openapi (Swagger UI)
 
-## 📋 Tələblər
+## 🐳 Docker ilə işə salmaq (ən asan yol)
+
+Yalnız [Docker Desktop](https://www.docker.com/products/docker-desktop/) lazımdır. Java, Maven və PostgreSQL quraşdırmağa ehtiyac yoxdur.
+
+1. Repo-nu klonlayın:
+   ```bash
+   git clone https://github.com/orkhanmammadli050/Rent-a-Car.git
+   cd Rent-a-Car
+   ```
+
+2. Layihə qovluğunda `.env` faylı yaradın:
+   ```
+   DB_PASSWORD=sizin_sifreniz
+   JWT_SECRET=en-azi-32-simvoldan-ibaret-gizli-acar-sozunuz
+   ```
+
+3. İşə salın:
+   ```bash
+   docker compose up --build
+   ```
+
+4. Swagger UI-ni açın: http://localhost:8080/swagger-ui.html
+
+Dayandırmaq üçün `Ctrl+C` və ya `docker compose down`.
+
+Docker-dəki bazada istifadəçini admin etmək üçün:
+```bash
+docker compose exec db psql -U postgres -d rentacar_db -c "UPDATE users SET role = 'ADMIN' WHERE username = 'istifadeci_adi';"
+```
+
+## 📋 Tələblər (Docker-siz işə salmaq üçün)
 
 - Java 17 və ya daha yüksək
 - Maven (və ya daxili `./mvnw` wrapper)
@@ -120,4 +150,3 @@ src/main/java/com/rentacar/
 | Avtomobil əlavə/silmək | ❌ | ✅ |
 | Dashboard statistikası | ❌ | ✅ |
 | Müştəri idarəetməsi | öz profili | hamısı |
-
