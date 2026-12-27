@@ -13,6 +13,7 @@ import com.rentacar.repositories.CustomerRepository;
 import com.rentacar.repositories.RentalRepository;
 import com.rentacar.services.RentalService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -119,8 +120,10 @@ public class RentalServiceImpl implements RentalService {
         rental.setTotalPrice(totalPrice);
         rental.setStatus(RentalStatus.ACTIVE);
 
-        car.setStatus(CarStatus.RENTED);
-        carRepository.save(car);
+        if (!startDate.isAfter(LocalDate.now())) {
+            car.setStatus(CarStatus.RENTED);
+            carRepository.save(car);
+        }
 
         return rentalRepository.save(rental);
     }
@@ -177,9 +180,24 @@ public class RentalServiceImpl implements RentalService {
     }
 
 
+    @Scheduled(fixedRate = 3_600_000)
+    @Transactional
+    public void markStartedRentals() {
+        for (Rental rental : rentalRepository.findByStatus(RentalStatus.ACTIVE)) {
+            Car car = rental.getCar();
+            if (!rental.getStartDate().isAfter(LocalDate.now())
+                    && car.getStatus() == CarStatus.AVAILABLE) {
+                car.setStatus(CarStatus.RENTED);
+                carRepository.save(car);
+            }
+        }
+    }
+
+
     private void releaseCarIfNoActiveRentals(Car car) {
         boolean hasOtherActiveRentals =
-                rentalRepository.existsByCarIdAndStatus(car.getId(), RentalStatus.ACTIVE);
+                rentalRepository.existsByCarIdAndStatusAndStartDateLessThanEqual(
+                        car.getId(), RentalStatus.ACTIVE, LocalDate.now());
 
         if (!hasOtherActiveRentals) {
             car.setStatus(CarStatus.AVAILABLE);

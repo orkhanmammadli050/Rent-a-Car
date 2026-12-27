@@ -119,7 +119,7 @@ class RentalServiceImplTest {
         Rental result = rentalService.createRental(10L, "testuser", request);
 
         assertThat(result).isNotNull();
-        assertThat(result.getCar().getStatus()).isEqualTo(CarStatus.RENTED); // icarə yaradılanda avtomobil RENTED olmalıdır
+        assertThat(result.getCar().getStatus()).isEqualTo(CarStatus.AVAILABLE); // icarə yaradılanda avtomobil RENTED olmalıdır
     }
 
     @Test

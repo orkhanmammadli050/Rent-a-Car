@@ -41,6 +41,12 @@ public interface RentalRepository extends JpaRepository<Rental, Long> {
 
     boolean existsByCarIdAndStatus(Long carId, RentalStatus status);
 
+    boolean existsByCarIdAndStatusAndStartDateLessThanEqual(
+            Long carId,
+            RentalStatus status,
+            LocalDate date
+    );
+
     boolean existsByCarIdAndCustomerIdAndStatus(
             Long carId,
             Long customerId,
