@@ -165,6 +165,9 @@ public class RentalServiceImpl implements RentalService {
             throw new IllegalArgumentException("Yalnız aktiv icarəni ləğv etmək mümkündür");
         }
 
+        if (!rental.getStartDate().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Başlamış icarəni ləğv etmək olmaz");
+        }
         rental.setStatus(RentalStatus.CANCELLED);
         Rental savedRental = rentalRepository.save(rental);
 
@@ -173,14 +176,6 @@ public class RentalServiceImpl implements RentalService {
         return savedRental;
     }
 
-    @Override
-    @Transactional
-    public void deleteRental(Long id) {
-        Rental rental = rentalRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("İcarə tapılmadı, id: " + id));
-
-        rentalRepository.delete(rental);
-    }
 
     private void releaseCarIfNoActiveRentals(Car car) {
         boolean hasOtherActiveRentals =

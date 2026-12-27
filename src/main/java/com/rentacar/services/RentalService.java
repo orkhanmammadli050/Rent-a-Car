@@ -16,8 +16,6 @@ public interface RentalService {
                         RentalCreateRequest request);
     Rental completeRental(Long id);
 
-    void deleteRental(Long id);
-
     Rental cancelRental(Long id, String username);
 
     List<Rental> getMyRentals(String username);

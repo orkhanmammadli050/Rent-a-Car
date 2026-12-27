@@ -74,9 +74,5 @@ public class RentalController {
         return ResponseEntity.ok(RentalMapper.toResponse(rentalService.cancelRental(id, principal.getName())));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteRental(@PathVariable Long id) {
-        rentalService.deleteRental(id);
-        return ResponseEntity.noContent().build();
-    }
+
 }

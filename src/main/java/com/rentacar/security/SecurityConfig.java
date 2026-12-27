@@ -102,7 +102,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/rentals/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/rentals/*/cancel").hasAnyRole("USER", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/rentals/*/complete").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/rentals/**").hasRole("ADMIN")
+
 
                         // Rəy yazmaq USER, silmək ADMIN
                         .requestMatchers(HttpMethod.POST, "/api/reviews").hasRole("USER")
